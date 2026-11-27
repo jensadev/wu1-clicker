@@ -4,7 +4,7 @@
  * 3. Spelets data (uppgraderingar och achievements)
  * 4. Funktioner
  * 5. Start
- * Längre förklaringar och länkar finns i practice.md.
+ * Längre förklaringar och länkar finns i forklaring.md.
  */
 
 /* 1. Element från html:en
