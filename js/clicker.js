@@ -38,13 +38,13 @@ let last = 0; // tidpunkten för senaste sekundens inkomst
  * className läggs på <body> när uppgraderingen köps eller achievementen
  * klaras. Vad klassen gör bestäms i css/style.css, under "Färgerna".
  */
-const currency = 'glädje';
+const currency = 'mod';
 
 const upgrades = [
-    { name: 'Musik', baseCost: 10, perSecond: 1, perClick: 0, owned: 0, className: 'har-musik' },
-    { name: 'Solsken', baseCost: 50, perSecond: 0, perClick: 2, owned: 0, className: 'har-solsken' },
-    { name: 'En promenad', baseCost: 100, perSecond: 10, perClick: 0, owned: 0, className: 'har-promenad' },
-    { name: 'Vänner', baseCost: 1000, perSecond: 100, perClick: 0, owned: 0, className: 'har-vanner' },
+    { name: 'Sätt på musik', baseCost: 10, perSecond: 1, perClick: 0, owned: 0, className: 'har-musik' },
+    { name: 'Gå ut i solen', baseCost: 50, perSecond: 0, perClick: 2, owned: 0, className: 'har-solsken' },
+    { name: 'Ta en promenad', baseCost: 100, perSecond: 10, perClick: 0, owned: 0, className: 'har-promenad' },
+    { name: 'Ring en vän', baseCost: 1000, perSecond: 100, perClick: 0, owned: 0, className: 'har-vanner' },
 ];
 
 // requiredUpgrades eller requiredClicks är vad som krävs för att klara den
@@ -94,11 +94,11 @@ function createCard(upgrade) {
     }
 
     const cost = document.createElement('span');
-    cost.textContent = `Köp för ${upgradeCost(upgrade)} ${currency}`;
+    cost.textContent = `Kostar ${upgradeCost(upgrade)} ${currency}`;
 
     card.addEventListener('click', () => {
         buy(upgrade);
-        cost.textContent = `Köp för ${upgradeCost(upgrade)} ${currency}`;
+        cost.textContent = `Kostar ${upgradeCost(upgrade)} ${currency}`;
     });
 
     card.appendChild(title);
@@ -106,11 +106,11 @@ function createCard(upgrade) {
     return card;
 }
 
-// Köper en uppgradering om spelaren har råd.
+// Gör en uppgradering om spelaren har tillräckligt med mod.
 function buy(upgrade) {
     const cost = upgradeCost(upgrade);
     if (money < cost) {
-        message('Du har inte råd.', 'warning');
+        message('Inte tillräckligt med mod än, prova lite till.', 'warning');
         return;
     }
     money -= cost;
@@ -120,7 +120,7 @@ function buy(upgrade) {
     moneyPerClick += upgrade.perClick;
     addColor(upgrade);
     renderOwned();
-    message(`Du köpte ${upgrade.name}!`, 'success');
+    message(`${upgrade.name}, bra gjort!`, 'success');
 }
 
 // Lägger på klassen som ger färg, om uppgraderingen eller achievementen har en.
