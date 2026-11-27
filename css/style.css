@@ -8,7 +8,13 @@
     --color-accent: hsl(0, 0%, 30%);
     --color-border: var(--color-dark-transparent);
     --color-card: transparent;
-    --gray: 1; /* 1 = helt grå bilder, 0 = full färg */
+    /* scenen i headern */
+    --color-sky: hsl(0, 0%, 72%);
+    --color-sun: hsl(0, 0%, 88%);
+    --color-hill: hsl(0, 0%, 58%);
+    --color-hill-front: hsl(0, 0%, 46%);
+    --color-flower: hsl(0, 0%, 70%);
+    --rainbow: 0; /* 0 = osynlig, 1 = synlig */
     --color-dark: hsl(360, 10%, 10%);
     --color-dark-transparent: hsla(360, 10%, 10%, 0.2);
 
@@ -64,52 +70,13 @@ audio {
 .footer > * {
     font-size: var(--step--1);
 }
-.hero {
-    display: grid;
-    grid-template-areas: 'stack';
+.intro .container {
+    padding-top: var(--space-l-xl);
+    padding-bottom: var(--space-s-m);
 }
 
-.hero-gradient {
-    grid-area: stack;
-    place-self: end;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-        0deg,
-        var(--color-dark),
-        var(--color-dark-transparent)
-    );
-}
-
-.hero > picture {
-    place-self: center;
-    grid-area: stack;
-    width: 100%;
-    height: 100%;
-}
-
-.hero img {
-    width: 100%;
-    height: 40vh;
-    aspect-ratio: 16/9;
-    object-fit: cover;
-}
-
-.hero-content {
-    grid-area: stack;
-    place-self: end;
-    padding: var(--space-m-l) 0;
-    color: var(--color-light);
-}
-
-@media (max-width: 30rem) {
-    .lead {
-        display: none;
-    }
-    /* bilden, inte picture, måste krympa, annars hänger den ut över spelet */
-    .hero img {
-        height: 15vh;
-    }
+.lead {
+    max-width: 60ch;
 }
 
 /* spelet behöver mer bredd än texten, tre spalter */
@@ -176,15 +143,15 @@ audio {
 #game-button {
     width: var(--space-4xl-5xl);
     height: var(--space-4xl-5xl);
+    border-radius: 50%;
     font-size: var(--step-2);
-    background: url('../img/brett-meliti-RgkYMfFopIA-unsplash-removebg-preview.png');
-    background-size: cover;
-    background-position: center;
+    background-color: var(--color-accent);
     border: 2px solid transparent;
-    color: var(--color-light);
+    color: var(--color-lighter);
     text-transform: uppercase;
     font-weight: 700;
     cursor: pointer;
+    transition: background-color 1s, transform 0.1s;
 }
 
 #game-button:hover {
@@ -193,7 +160,7 @@ audio {
 
 #game-button:active {
     border-color: var(--color-dark);
-    background-color: var(--color-dark-transparent);
+    transform: scale(0.95);
 }
 
 /* #msgbox är elementet som visar sidans toasts, popupmeddelanden
@@ -280,50 +247,67 @@ audio {
 }
 
 /* Färgerna
- * Bilderna och knappen är grå tills --gray blir 0.
- * JavaScript lägger klasserna på <body> när en färg köps eller en achievement
+ * JavaScript lägger klasserna på <body> när något köps eller en achievement
  * klaras. Klassen definierar om variablerna och allt som använder dem byter färg,
  * samma knep som dark mode, fast med en klass i stället för @media.
+ * Scenen är svg, och svg-former färgas med fill i stället för background-color.
  */
-img,
-#game-button {
-    filter: grayscale(var(--gray));
-    transition: filter 1s;
+.scen {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
-/* filter lägger bilden i ett eget lager ovanpå, position: relative lyfter
- * gradienten och texten i heron över den igen
- */
-.hero-gradient,
-.hero-content {
-    position: relative;
+.scen * {
+    transition: fill 1s, opacity 1s;
 }
 
-.har-rod {
+.himmel {
+    fill: var(--color-sky);
+}
+
+.sol {
+    fill: var(--color-sun);
+}
+
+.kulle {
+    fill: var(--color-hill);
+}
+
+.kulle-fram {
+    fill: var(--color-hill-front);
+}
+
+.blommor {
+    fill: var(--color-flower);
+}
+
+.regnbage {
+    opacity: var(--rainbow);
+}
+
+.har-musik {
     --color-accent: hsl(5, 75%, 34%);
+    --color-flower: hsl(345, 80%, 55%);
 }
 
-.har-gul {
+.har-solsken {
     --color-light: hsl(48, 90%, 82%);
     --color-lighter: hsl(48, 90%, 92%);
+    --color-sun: hsl(45, 100%, 55%);
 }
 
-.har-bla {
-    --color-border: hsl(215, 70%, 45%);
-    --color-card: hsl(215, 70%, 94%);
+.har-promenad {
+    --color-hill: hsl(105, 40%, 55%);
+    --color-hill-front: hsl(120, 45%, 38%);
+    --color-border: hsl(120, 45%, 32%);
+    --color-card: hsl(105, 50%, 93%);
 }
 
-/* här används en klass och en selektor i stället för en variabel, båda går */
-.har-regnbage .hero-gradient {
-    background: linear-gradient(
-        0deg,
-        var(--color-dark),
-        hsla(280, 60%, 45%, 0.35),
-        hsla(190, 80%, 50%, 0.2)
-    );
+.har-vanner {
+    --color-sky: hsl(200, 80%, 78%);
 }
 
-.bilder-i-farg {
-    --gray: 0;
+.har-regnbage {
+    --rainbow: 1;
 }
-

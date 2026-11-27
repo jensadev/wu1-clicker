@@ -68,10 +68,10 @@ Fundera på: när ska reborn-knappen synas? Hur visar du spelaren vad hen får i
 I mallen kommer färgerna i steg: en klass läggs på `<body>` och CSS-variablerna byter värde. Med JavaScript kan du också ändra en variabel direkt:
 
 ```js
-document.documentElement.style.setProperty('--gray', 0.5);
+document.documentElement.style.setProperty('--color-sky', 'hsl(200, 40%, 75%)');
 ```
 
-Låt `--gray` gå från 1 till 0 i takt med hur mycket spelaren tjänat, så blir världen lite färggladare för varje klick. Var i koden ska raden ligga för att köras hela tiden?
+Låt himlen bli lite blåare för varje klick, till exempel genom att räkna ut mättnaden (det mittersta värdet i `hsl`) från hur mycket glädje spelaren samlat. Var i koden ska raden ligga för att köras hela tiden?
 
 ## Tid och övrigt
 

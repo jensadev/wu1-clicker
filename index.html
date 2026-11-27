@@ -12,47 +12,53 @@
 
 <body>
     <audio id="swoosh" src="audio/607251__d4xx__swoosh-2.wav"></audio>
-    <header class="hero">
-        <picture>
-            <source
-                type="image/webp"
-                srcset="img/ashleigh-joy-photography-uyRku9KF2N8-unsplash-resize-s.webp 640w,
-                    img/ashleigh-joy-photography-uyRku9KF2N8-unsplash-resize.webp 1366w"
-            >
-            <img
-                src="img/ashleigh-joy-photography-uyRku9KF2N8-unsplash-resize.jpg"
-                srcset="img/ashleigh-joy-photography-uyRku9KF2N8-unsplash-resize-s.jpg 640w,
-                    img/ashleigh-joy-photography-uyRku9KF2N8-unsplash-resize.jpg 1366w"
-                alt=""
-            >
-        </picture>
-        <div class="hero-gradient"></div>
-        <div class="container hero-content">
+    <header class="intro">
+        <div class="container">
             <h1>Färglös</h1>
             <div class="lead">
-                <p>Världen har tappat sina färger.</p>
-                <p>Måla fram färgdroppar och köp tillbaka rött, gult och blått.</p>
-                <p>Hur färgglad kan den bli?</p>
+                <p>Allt har blivit grått.</p>
+                <p>Kanske finns det glädje att hitta, ett klick i taget. Prova!</p>
             </div>
         </div>
+        <!-- Scenen är ritad med svg direkt i html:en. Då kan css styra färgen
+             på varje del, se "Färgerna" i css/style.css -->
+        <svg class="scen" viewBox="0 0 800 220" aria-hidden="true" focusable="false">
+            <rect class="himmel" width="800" height="220" />
+            <g class="regnbage" fill="none" stroke-width="10">
+                <path d="M 430 220 A 180 180 0 0 1 790 220" stroke="hsl(0, 80%, 60%)" />
+                <path d="M 440 220 A 170 170 0 0 1 780 220" stroke="hsl(45, 95%, 55%)" />
+                <path d="M 450 220 A 160 160 0 0 1 770 220" stroke="hsl(130, 55%, 50%)" />
+                <path d="M 460 220 A 150 150 0 0 1 760 220" stroke="hsl(215, 75%, 55%)" />
+            </g>
+            <circle class="sol" cx="140" cy="62" r="34" />
+            <path class="kulle" d="M 0 170 Q 200 110 400 165 T 800 150 V 220 H 0 Z" />
+            <path class="kulle-fram" d="M 0 205 Q 250 165 520 200 T 800 192 V 220 H 0 Z" />
+            <g class="blommor">
+                <circle cx="80" cy="196" r="7" />
+                <circle cx="150" cy="188" r="7" />
+                <circle cx="235" cy="184" r="7" />
+                <circle cx="610" cy="198" r="7" />
+                <circle cx="705" cy="194" r="7" />
+            </g>
+        </svg>
     </header>
     <main class="container container-wide game">
         <section class="game-clicker">
-            <h2>Ateljén</h2>
-            <button type="button" id="game-button">Måla</button>
+            <h2>Här och nu</h2>
+            <button type="button" id="game-button">Prova</button>
             <ul class="game-currency">
-                <li class="item">Färgdroppar: <span id="money"></span></li>
+                <li class="item">Glädje: <span id="money"></span></li>
                 <li class="item">Per klick: <span id="mpc"></span></li>
                 <li class="item">Per sekund: <span id="mps"></span></li>
             </ul>
             <button type="button" id="restart-button">Börja om</button>
         </section>
         <section class="game-owned">
-            <h2>Din palett</h2>
+            <h2>Det som ger glädje</h2>
             <ul id="owned-list"></ul>
         </section>
         <section class="game-shop">
-            <h2>Färghandeln</h2>
+            <h2>Hitta mer</h2>
             <div id="upgrade-list"></div>
         </section>
     </main>
@@ -74,18 +80,6 @@
             <ul>
                 <li>
                     <a href="https://freesound.org/s/607251/">Ljudeffekt</a>
-                </li>
-                <li>
-                    Photo by <a
-                        href="https://unsplash.com/@ashleighjoyphotography?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Ashleigh
-                        Joy Photography</a> on <a
-                        href="https://unsplash.com/photos/uyRku9KF2N8?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
-                </li>
-                <li>
-                    Photo by <a
-                        href="https://unsplash.com/es/@bmeliti?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Brett
-                        Meliti</a> on <a
-                        href="https://unsplash.com/photos/RgkYMfFopIA?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
                 </li>
             </ul>
         </div>

@@ -38,30 +38,30 @@ let last = 0; // tidpunkten för senaste sekundens inkomst
  * className läggs på <body> när uppgraderingen köps eller achievementen
  * klaras. Vad klassen gör bestäms i css/style.css, under "Färgerna".
  */
-const currency = 'färgdroppar';
+const currency = 'glädje';
 
 const upgrades = [
-    { name: 'Rött', baseCost: 10, perSecond: 1, perClick: 0, owned: 0, className: 'har-rod' },
-    { name: 'Gult', baseCost: 50, perSecond: 0, perClick: 2, owned: 0, className: 'har-gul' },
-    { name: 'Blått', baseCost: 100, perSecond: 10, perClick: 0, owned: 0, className: 'har-bla' },
-    { name: 'Regnbåge', baseCost: 1000, perSecond: 100, perClick: 0, owned: 0, className: 'har-regnbage' },
+    { name: 'Musik', baseCost: 10, perSecond: 1, perClick: 0, owned: 0, className: 'har-musik' },
+    { name: 'Solsken', baseCost: 50, perSecond: 0, perClick: 2, owned: 0, className: 'har-solsken' },
+    { name: 'En promenad', baseCost: 100, perSecond: 10, perClick: 0, owned: 0, className: 'har-promenad' },
+    { name: 'Vänner', baseCost: 1000, perSecond: 100, perClick: 0, owned: 0, className: 'har-vanner' },
 ];
 
 // requiredUpgrades eller requiredClicks är vad som krävs för att klara den
 const achievements = [
     {
-        description: 'Den första färgen!',
+        description: 'Den första glädjen!',
         requiredUpgrades: 1,
         acquired: false,
     },
     {
-        description: 'Världen vaknar, bilderna får färg!',
+        description: 'Världen får färg igen!',
         requiredUpgrades: 10,
         acquired: false,
-        className: 'bilder-i-farg',
+        className: 'har-regnbage',
     },
     {
-        description: 'Tio penseldrag!',
+        description: 'Tio försök, fortsätt prova!',
         requiredClicks: 10,
         acquired: false,
     },
@@ -158,7 +158,7 @@ function renderOwned() {
     });
     if (acquiredUpgrades === 0) {
         const li = document.createElement('li');
-        li.textContent = 'Bara grått än så länge. Måla och köp din första färg!';
+        li.textContent = 'Bara grått än så länge. Prova något!';
         ownedList.appendChild(li);
     }
 }
@@ -240,7 +240,7 @@ function restartGame() {
     });
     renderShop();
     renderOwned();
-    message('Allt är grått igen, lycka till!', 'success');
+    message('Allt är grått igen, prova på nytt!', 'success');
 }
 
 /* 5. Start
