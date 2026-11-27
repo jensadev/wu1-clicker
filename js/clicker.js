@@ -35,16 +35,57 @@ let last = 0; // tidpunkten för senaste sekundens inkomst
  * Byt namn, priser och texter till ditt eget tema här.
  * perSecond ger valuta varje sekund, perClick ger mer per klick.
  * owned räknar hur många spelaren har köpt.
+ * done, one och many blir texten i listan: "Ringt en vän", "Ringt 3 vänner".
  * className läggs på <body> när uppgraderingen köps eller achievementen
  * klaras. Vad klassen gör bestäms i css/style.css, under "Färgerna".
  */
 const currency = 'mod';
 
 const upgrades = [
-    { name: 'Sätt på musik', baseCost: 10, perSecond: 1, perClick: 0, owned: 0, className: 'har-musik' },
-    { name: 'Gå ut i solen', baseCost: 50, perSecond: 0, perClick: 2, owned: 0, className: 'har-solsken' },
-    { name: 'Ta en promenad', baseCost: 100, perSecond: 10, perClick: 0, owned: 0, className: 'har-promenad' },
-    { name: 'Ring en vän', baseCost: 1000, perSecond: 100, perClick: 0, owned: 0, className: 'har-vanner' },
+    {
+        name: 'Sätt på musik',
+        baseCost: 10,
+        perSecond: 1,
+        perClick: 0,
+        owned: 0,
+        className: 'har-musik',
+        done: 'Lyssnat på',
+        one: 'en låt',
+        many: 'låtar',
+    },
+    {
+        name: 'Gå ut i solen',
+        baseCost: 50,
+        perSecond: 0,
+        perClick: 2,
+        owned: 0,
+        className: 'har-solsken',
+        done: 'Varit ute i solen',
+        one: 'en gång',
+        many: 'gånger',
+    },
+    {
+        name: 'Ta en promenad',
+        baseCost: 100,
+        perSecond: 10,
+        perClick: 0,
+        owned: 0,
+        className: 'har-promenad',
+        done: 'Tagit',
+        one: 'en promenad',
+        many: 'promenader',
+    },
+    {
+        name: 'Ring en vän',
+        baseCost: 1000,
+        perSecond: 100,
+        perClick: 0,
+        owned: 0,
+        className: 'har-vanner',
+        done: 'Ringt',
+        one: 'en vän',
+        many: 'vänner',
+    },
 ];
 
 // requiredUpgrades eller requiredClicks är vad som krävs för att klara den
@@ -152,7 +193,12 @@ function renderOwned() {
     upgrades.forEach((upgrade) => {
         if (upgrade.owned > 0) {
             const li = document.createElement('li');
-            li.textContent = `${upgrade.name} ×${upgrade.owned}`;
+            // en eller flera? svenskan böjer ordet, så vi behöver två texter
+            if (upgrade.owned === 1) {
+                li.textContent = `${upgrade.done} ${upgrade.one}`;
+            } else {
+                li.textContent = `${upgrade.done} ${upgrade.owned} ${upgrade.many}`;
+            }
             ownedList.appendChild(li);
         }
     });
