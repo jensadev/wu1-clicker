@@ -1,6 +1,7 @@
 # Förklaringar
 
 Här nedan finns lite förklaringar över det HTML, CSS och JavaScript som "kör" din clicker.
+Öva i `practice.html` och skriv din kod i `js/practice.js`. Namnen är samma som i spelet, `#game-button` och `gameButton`, så det du övar på här känner du igen i `js/clicker.js`.
 
 ## HTML
 
@@ -10,8 +11,8 @@ För att skapa knappen med HTML så använder vi `button` elementet, vi ger den 
 För att visa antalet klick så använder vi `span` elementet, vi ger den också ett id.
 
 ```html
-<button id="gameButton">CSS is AWESOME</button>
-<p>Du har klickat <span id="clickCounter">0</span> gånger.</p>
+<button id="game-button" type="button">CSS is AWESOME</button>
+<p>Du har klickat <span id="clicks">0</span> gånger.</p>
 ```
 
 ## JavaScript
@@ -23,10 +24,10 @@ Med javascript kan vi nu använda de iden vi gett knappen och span-elementet fö
 Vi börjar med att välja knappen, vi gör det genom att använda webbläsarens `document` objekt (som innehåller allt på sidan) och `querySelector` metoden. Vi skickar in id:et för knappen som argument. Värdet som returneras är en referens till knappen och vi sparar den i en variabel `gameButton`.
 
 ```javascript
-const gameButton = document.querySelector("#gameButton");
+const gameButton = document.querySelector("#game-button");
 ``` 
 
-Testa att göra samma sak för span-elementet, döp variabeln till `clickCounter`.
+Testa att göra samma sak för span-elementet, döp variabeln till `clicksTracker`.
 
 Du kan kontrollera att det fungerade genom att logga variabeln till konsolen.
 
@@ -55,7 +56,7 @@ Eventet vi lyssnar är i det här fallet ett `click` från musen, men det finns 
 För att ändra texten i span-elementet så kan vi använda `textContent` egenskapen på elementet.
 
 ```javascript
-clickCounter.textContent = "5";
+clicksTracker.textContent = "5";
 ```
 
 **Testa att ändra texten i span-elementet när knappen klickas på.**
@@ -75,7 +76,7 @@ När knappen klickas på så ökar vi variabeln med 1 och uppdaterar texten i sp
 ```javascript
 gameButton.addEventListener("click", (event) => {
     clicks++;
-    clickCounter.textContent = clicks;
+    clicksTracker.textContent = clicks;
 });
 ```
 
@@ -100,13 +101,13 @@ let upgradePrice = 10;
 För att köpa en uppgradering så behöver vi en knapp som vi kan klicka på. Vi skapar en ny knapp i HTML och ger den ett id.
 
 ```html
-<button id="upgradeButton">Köp uppgradering för 10</button>
+<button id="upgrade-button" type="button">Köp uppgradering för 10</button>
 ```
 
 Vi väljer knappen i JavaScript och sparar den i en variabel.
 
 ```javascript
-const upgradeButton = document.querySelector("#upgradeButton");
+const upgradeButton = document.querySelector("#upgrade-button");
 ```
 
 Vi lyssnar på klick-eventet på knappen och när den klickas på så kollar vi om vi har tillräckligt med pengar för att köpa uppgraderingen.
@@ -116,7 +117,7 @@ upgradeButton.addEventListener("click", (event) => {
     if (money >= upgradePrice) {
         money -= upgradePrice;
         upgradePrice += 10;
-        clickCounter.textContent = money;
+        clicksTracker.textContent = money;
         upgradeButton.textContent = `Köp uppgradering för ${upgradePrice}`;
     }
 });
@@ -124,4 +125,31 @@ upgradeButton.addEventListener("click", (event) => {
 
 **Testa att köpa en uppgradering och se att pengarna minskar och priset ökar.**
 
+## Så är clicker.js uppbyggd
 
+Spelets kod i `js/clicker.js` läses uppifrån och ned i fem delar:
+
+1. **Element.** `document.querySelector` hämtar elementen från html:en, samma sak som du övat på ovan.
+2. **Tillstånd.** Variablerna med `let` som ändras medan spelet pågår: `money`, `moneyPerClick`, `moneyPerSecond`.
+3. **Data.** Arrayerna `upgrades` och `achievements`. Varje uppgradering är ett objekt. Här byter du till ditt tema, utan att röra resten av koden.
+4. **Funktioner.** `buy` köper, `renderShop` och `renderOwned` bygger butiken och listan över det du äger, `step` är spelloopen.
+5. **Start.** Lyssnarna kopplas på och spelloopen startar.
+
+### Spelloopen
+
+`step` körs ungefär 60 gånger i sekunden med `requestAnimationFrame`. Varje varv ger den inkomst om en sekund har gått, kollar achievements och skriver ut siffrorna. Sist ber den om att köras igen.
+
+### Priset räknas fram
+
+Priset sparas inte, det räknas fram ur hur många du har köpt: `baseCost * 1.5 ** owned`. Därför räcker det att sätta `owned` till 0 för att börja om.
+
+### Läs mer
+
+- [querySelector](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector)
+- [addEventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
+- [let](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let) och [const](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const)
+- [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) och [forEach](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach)
+- [createElement](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement) och [appendChild](https://developer.mozilla.org/en-US/docs/Web/API/Node/appendChild)
+- [classList](https://developer.mozilla.org/en-US/docs/Web/API/Element/classList)
+- [requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame)
+- [setTimeout](https://developer.mozilla.org/en-US/docs/Web/API/setTimeout)

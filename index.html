@@ -14,11 +14,17 @@
     <audio id="swoosh" src="audio/607251__d4xx__swoosh-2.wav"></audio>
     <header class="hero">
         <picture>
-            <source srcset="img/ashleigh-joy-photography-uyRku9KF2N8-unsplash-resize-s.jpg">
-            <source srcset="img/ashleigh-joy-photography-uyRku9KF2N8-unsplash-resize.jpg">
-            <source srcset="img/ashleigh-joy-photography-uyRku9KF2N8-unsplash-resize.webp">
-            <source srcset="img/ashleigh-joy-photography-uyRku9KF2N8-unsplash-resize-s.webp">
-            <img src="img/ashleigh-joy-photography-uyRku9KF2N8-unsplash-resize.jpg" alt="">
+            <source
+                type="image/webp"
+                srcset="img/ashleigh-joy-photography-uyRku9KF2N8-unsplash-resize-s.webp 640w,
+                    img/ashleigh-joy-photography-uyRku9KF2N8-unsplash-resize.webp 1366w"
+            >
+            <img
+                src="img/ashleigh-joy-photography-uyRku9KF2N8-unsplash-resize.jpg"
+                srcset="img/ashleigh-joy-photography-uyRku9KF2N8-unsplash-resize-s.jpg 640w,
+                    img/ashleigh-joy-photography-uyRku9KF2N8-unsplash-resize.jpg 1366w"
+                alt=""
+            >
         </picture>
         <div class="hero-gradient"></div>
         <div class="container hero-content">
@@ -30,32 +36,25 @@
             </div>
         </div>
     </header>
-    <main class="container">
-        <article class="game">
-            <div class="game-hud">
-                <ul class="game-currency">
-                    <li class="item">
-                        <h3>Benbitar: <span id="money"></span></h3>
-                    </li>
-                    <li class="item">
-                        <h3>Benbitar per klick: <span id="mpc"></span></h3>
-                    </li>
-                    <li class="item">
-                        <h3>Benbitar per sekund: <span id="mps"></span></h3>
-                    </li>
-                    <li class="item">
-                        <h3>Uppgraderingar: <span id="upgrades"></span></h3>
-                    </li>
-                </ul>
-                <div class="game-controls">
-                    <button type="button" id="game-button">Gräv</button>
-                </div>
-            </div>
-            <div class="w-100">
-                <h2>Uppgraderingar</h2>
-                <div id="upgradelist"></div>
-            </div>
-        </article>
+    <main class="container container-wide game">
+        <section class="game-clicker">
+            <h2>Grävplatsen</h2>
+            <button type="button" id="game-button">Gräv</button>
+            <ul class="game-currency">
+                <li class="item">Benbitar: <span id="money"></span></li>
+                <li class="item">Per klick: <span id="mpc"></span></li>
+                <li class="item">Per sekund: <span id="mps"></span></li>
+            </ul>
+            <button type="button" id="restart-button">Börja om</button>
+        </section>
+        <section class="game-owned">
+            <h2>Ditt museum</h2>
+            <ul id="owned-list"></ul>
+        </section>
+        <section class="game-shop">
+            <h2>Uppgraderingar</h2>
+            <div id="upgrade-list"></div>
+        </section>
     </main>
     <div id="msgbox"></div>
     <footer class="container footer">
@@ -63,10 +62,10 @@
             <p>Hjälp till att fixa fel och lägga till funktioner:</p>
             <ul>
                 <li>
-                    <a href="https://github.com/jensnti/clicker/issues">issues</a>
+                    <a href="https://github.com/jensadev/wu1-clicker/issues">issues</a>
                 </li>
                 <li>
-                    <a href="https://github.com/jensnti/clicker/pulls">pull requests</a>.
+                    <a href="https://github.com/jensadev/wu1-clicker/pulls">pull requests</a>.
                 </li>
             </ul>
         </div>

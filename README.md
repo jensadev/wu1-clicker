@@ -32,7 +32,7 @@ Skissa med Figma om du vill. Men du ska skriva ned och anteckna.
 ## Material
 
 Forka detta repo och arbeta i det. Det finns ganska mycket att utgå ifrån och ändra på så en stor del är att förstå koden du har fått.
-Vad vaksam på att javascript koden använder klasser och id för att välja element, så om du ändrar på dom så måste du ändra i javascriptet också.
+Var vaksam på att javascriptkoden använder klasser och id för att välja element, så om du ändrar på dom så måste du ändra i javascriptet också.
 
 ## Dokumentering
 
@@ -50,6 +50,18 @@ Vi kommer att skriva post mortem när vi är klara, pm.md.
 -   Anpassade och redigerade bilder.
 -   Hosting på GitHub pages.
 -   Material ni får dela, undersök licenser.
+
+## Nästa nivå: reborn
+
+Spelet har redan en knapp för att börja om, `restartGame()` i `js/clicker.js`. En reborn är att börja om men behålla något som gör nästa runda snabbare. Det här är en utmaning, ingen färdig kod.
+
+1. **Spara spelet.** Utan sparande börjar spelet om varje gång sidan laddas, och då försvinner allt du fått av en reborn. Spara `money` och varje uppgraderings `owned` med `localStorage.setItem` och läs tillbaka med `localStorage.getItem` när sidan laddas. Tips: `JSON.stringify` och `JSON.parse`.
+2. **Räkna allt du tjänat.** Lägg till en variabel `totalEarned` som ökar vid varje klick och varje sekund, men aldrig minskar när du köper.
+3. **Ge reborn-poäng.** När spelaren gör en reborn får hen poäng efter hur mycket hen tjänat, till exempel `Math.floor(Math.sqrt(totalEarned / 1000))`. Döp poängen efter ditt tema.
+4. **Gör poängen värda något.** Varje poäng ger till exempel 10 % mer valuta: multiplicera inkomsten med `1 + points * 0.1` i klicket och i spelloopen.
+5. **Börja om, men behåll poängen.** Skriv en `reborn()` som liknar `restartGame()` men inte nollställer poängen.
+
+Fundera på: när ska reborn-knappen synas? Hur visar du spelaren vad hen får innan hen trycker?
 
 ## Tid och övrigt
 

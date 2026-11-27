@@ -100,40 +100,68 @@ audio {
     .lead {
         display: none;
     }
-    .hero > picture {
-        max-height: 15vh;
+    /* bilden, inte picture, måste krympa, annars hänger den ut över spelet */
+    .hero img {
+        height: 15vh;
     }
 }
 
+/* spelet behöver mer bredd än texten, tre spalter */
+.container-wide {
+    width: min(120ch, 100vw - var(--space-l-xl));
+}
+
+/* tre spalter med flex: knappen, det du äger och butiken.
+ * flex-wrap låter spalterna stapla sig när det blir trångt,
+ * samma recept som sidebar-layouten
+ */
 .game {
     margin-top: var(--space-m-l);
-}
-
-/* flex och space between ordnar layouten för speldata och knappen på desktop */
-.game-hud {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-m-l);
 }
 
-.game-currency {
+.game > section {
+    flex: 1 1 18rem;
+}
+
+.game h2 {
+    font-size: var(--step-1);
+    font-weight: 600;
+    margin-bottom: var(--space-xs-s);
+}
+
+.game-clicker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs-s);
+}
+
+.game-currency,
+#owned-list {
     list-style: none;
     padding: 0;
 }
 
 /* game-currency är en lista med list items */
-.item > h3 {
+.item {
     display: flex;
     justify-content: space-between;
     gap: var(--space-xs-s);
 }
 
-@media (max-width: 30rem) {
-    .game-hud {
-        flex-direction: column-reverse;
-    }
-    .game-controls {
-        place-self: center;
-    }
+#owned-list > li {
+    padding: var(--space-xs-s) 0;
+    border-bottom: 1px solid var(--color-dark-transparent);
+}
+
+#restart-button {
+    background: none;
+    border: 1px solid var(--color-dark-transparent);
+    padding: 0.5rem 1rem;
+    cursor: pointer;
 }
 
 /* för spelelementet används #id som selektor för att skapa css reglerna */
@@ -199,17 +227,22 @@ audio {
 .card {
     display: flex;
     justify-content: space-between;
+    gap: var(--space-xs-s);
+    width: 100%;
+    text-align: start;
+    background: none;
     cursor: pointer;
     border: 1px solid var(--color-dark-transparent);
     margin: var(--space-xs-s) 0;
     padding: var(--space-s-m) var(--space-xs-s);
 }
 
-.card:hover {
+.card:hover,
+.card:focus-visible {
     background-color: var(--color-lighter);
 }
 
-.card p:not(.title) {
+.card span:not(.title) {
     text-align: end;
 }
 /* klassen används på kortets titel, font-weight: 600 gör fonten fetare, en normal
