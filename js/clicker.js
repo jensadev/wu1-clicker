@@ -206,8 +206,8 @@ function step(timestamp) {
     window.requestAnimationFrame(step);
 }
 
-// Visar ett meddelande i två sekunder.
-function message(text, type) {
+// Visar ett meddelande i duration millisekunder, 2000 om inget annat anges.
+function message(text, type, duration = 2000) {
     const p = document.createElement('p');
     p.classList.add(type);
     p.textContent = text;
@@ -217,7 +217,7 @@ function message(text, type) {
     }
     setTimeout(() => {
         p.remove();
-    }, 2000);
+    }, duration);
 }
 
 // Nollställer allt: tillståndet, uppgraderingarna, achievements och färgerna.
