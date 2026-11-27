@@ -4,7 +4,7 @@
  * 3. Spelets data (uppgraderingar och achievements)
  * 4. Funktioner
  * 5. Start
- * Längre förklaringar och länkar finns i practice.md.
+ * Längre förklaringar och länkar finns i forklaring.md.
  */
 
 /* 1. Element från html:en
@@ -184,8 +184,8 @@ function step(timestamp) {
     window.requestAnimationFrame(step);
 }
 
-// Visar ett meddelande i två sekunder.
-function message(text, type) {
+// Visar ett meddelande i duration millisekunder, 2000 om inget annat anges.
+function message(text, type, duration = 2000) {
     const p = document.createElement('p');
     p.classList.add(type);
     p.textContent = text;
@@ -195,7 +195,7 @@ function message(text, type) {
     }
     setTimeout(() => {
         p.remove();
-    }, 2000);
+    }, duration);
 }
 
 // Nollställer allt: tillståndet, uppgraderingarna och achievements.

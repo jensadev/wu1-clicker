@@ -51,6 +51,21 @@ Vi kommer att skriva post mortem när vi är klara, pm.md.
 -   Hosting på GitHub pages.
 -   Material ni får dela, undersök licenser.
 
+## Kursmaterial
+
+Det mesta du behöver har du gjort förut i kursen. Gå tillbaka hit när du fastnar:
+
+-   Planera tema, färger och stil: [Designstilar och identitet](https://webbutveckling.jensa.dev/den-anslutna-webben/media-och-prestanda/designstilar-och-identitet)
+-   Färger och värden på ett ställe med variabler: [CSS-egenskaper](https://webbutveckling.jensa.dev/den-anslutna-webben/media-och-prestanda/css-egenskaper)
+-   Byta typsnitt: [Typsnitt och fonter](https://webbutveckling.jensa.dev/den-anslutna-webben/media-och-prestanda/typsnitt-och-fonter)
+-   Spalterna i spelet: [Flexbox](https://webbutveckling.jensa.dev/granssnitt-och-komponenter/layoutmonster/flexbox) och [Sidebar-layouten](https://webbutveckling.jensa.dev/den-anslutna-webben/cv-projektet/sidebar-layouten)
+-   Hover och active på knapparna: [Interaktion](https://webbutveckling.jensa.dev/granssnitt-och-komponenter/designsystem-och-juridik/interaktion)
+-   Bilder, format och licenser: [Bildformat och upphovsrätt](https://webbutveckling.jensa.dev/den-anslutna-webben/media-och-prestanda/bildformat-och-upphovsratt)
+-   Validera och testa med WAVE: [Semantiska landmärken](https://webbutveckling.jensa.dev/webbens-byggstenar/meningsfull-kod-och-tillganglighet/semantiska-landmarken)
+-   Publicera på GitHub Pages: [Publicera på webben](https://webbutveckling.jensa.dev/den-anslutna-webben/kommunikation-och-filsystem/publicera-pa-webben)
+
+Hur JavaScriptet i spelet hänger ihop står i [forklaring.md](forklaring.md).
+
 ## Nästa nivå: reborn
 
 Spelet har redan en knapp för att börja om, `restartGame()` i `js/clicker.js`. En reborn är att börja om men behålla något som gör nästa runda snabbare. Det här är en utmaning, ingen färdig kod.
