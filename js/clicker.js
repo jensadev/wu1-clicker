@@ -35,28 +35,33 @@ let last = 0; // tidpunkten för senaste sekundens inkomst
  * Byt namn, priser och texter till ditt eget tema här.
  * perSecond ger valuta varje sekund, perClick ger mer per klick.
  * owned räknar hur många spelaren har köpt.
+ * className läggs på <body> när uppgraderingen köps eller achievementen
+ * klaras. Vad klassen gör bestäms i css/style.css, under "Färgerna".
  */
+const currency = 'färgdroppar';
+
 const upgrades = [
-    { name: 'Sop', baseCost: 10, perSecond: 1, perClick: 0, owned: 0 },
-    { name: 'Kvalitetsspade', baseCost: 50, perSecond: 0, perClick: 2, owned: 0 },
-    { name: 'Skottkärra', baseCost: 100, perSecond: 10, perClick: 0, owned: 0 },
-    { name: 'Grävmaskin', baseCost: 1000, perSecond: 100, perClick: 0, owned: 0 },
+    { name: 'Rött', baseCost: 10, perSecond: 1, perClick: 0, owned: 0, className: 'har-rod' },
+    { name: 'Gult', baseCost: 50, perSecond: 0, perClick: 2, owned: 0, className: 'har-gul' },
+    { name: 'Blått', baseCost: 100, perSecond: 10, perClick: 0, owned: 0, className: 'har-bla' },
+    { name: 'Regnbåge', baseCost: 1000, perSecond: 100, perClick: 0, owned: 0, className: 'har-regnbage' },
 ];
 
 // requiredUpgrades eller requiredClicks är vad som krävs för att klara den
 const achievements = [
     {
-        description: 'Museet är redo att öppna, grattis!',
+        description: 'Den första färgen!',
         requiredUpgrades: 1,
         acquired: false,
     },
     {
-        description: 'Nu börjar det likna något, fortsätt gräva!',
+        description: 'Världen vaknar, bilderna får färg!',
         requiredUpgrades: 10,
         acquired: false,
+        className: 'bilder-i-farg',
     },
     {
-        description: 'Klickare, med licens att klicka!',
+        description: 'Tio penseldrag!',
         requiredClicks: 10,
         acquired: false,
     },
@@ -89,11 +94,11 @@ function createCard(upgrade) {
     }
 
     const cost = document.createElement('span');
-    cost.textContent = `Köp för ${upgradeCost(upgrade)} benbitar`;
+    cost.textContent = `Köp för ${upgradeCost(upgrade)} ${currency}`;
 
     card.addEventListener('click', () => {
         buy(upgrade);
-        cost.textContent = `Köp för ${upgradeCost(upgrade)} benbitar`;
+        cost.textContent = `Köp för ${upgradeCost(upgrade)} ${currency}`;
     });
 
     card.appendChild(title);
@@ -113,8 +118,24 @@ function buy(upgrade) {
     acquiredUpgrades += 1;
     moneyPerSecond += upgrade.perSecond;
     moneyPerClick += upgrade.perClick;
+    addColor(upgrade);
     renderOwned();
     message(`Du köpte ${upgrade.name}!`, 'success');
+}
+
+// Lägger på klassen som ger färg, om uppgraderingen eller achievementen har en.
+// Samma idé som klassen active nedan, men på hela sidan.
+function addColor(item) {
+    if (item.className) {
+        document.body.classList.add(item.className);
+    }
+}
+
+// Tar bort klassen igen, används när spelet börjar om.
+function removeColor(item) {
+    if (item.className) {
+        document.body.classList.remove(item.className);
+    }
 }
 
 // Bygger butiken från upgrades-arrayen.
@@ -137,7 +158,7 @@ function renderOwned() {
     });
     if (acquiredUpgrades === 0) {
         const li = document.createElement('li');
-        li.textContent = 'Inget ännu. Gräv och köp din första uppgradering!';
+        li.textContent = 'Bara grått än så länge. Måla och köp din första färg!';
         ownedList.appendChild(li);
     }
 }
@@ -165,6 +186,7 @@ function checkAchievements() {
             numberOfClicks >= achievement.requiredClicks;
         if (enoughUpgrades || enoughClicks) {
             achievement.acquired = true;
+            addColor(achievement);
             message(achievement.description, 'achievement');
         }
     });
@@ -198,7 +220,7 @@ function message(text, type) {
     }, 2000);
 }
 
-// Nollställer allt: tillståndet, uppgraderingarna och achievements.
+// Nollställer allt: tillståndet, uppgraderingarna, achievements och färgerna.
 function restartGame() {
     if (!confirm('Vill du börja om från början?')) {
         return;
@@ -210,13 +232,15 @@ function restartGame() {
     numberOfClicks = 0;
     upgrades.forEach((upgrade) => {
         upgrade.owned = 0;
+        removeColor(upgrade);
     });
     achievements.forEach((achievement) => {
         achievement.acquired = false;
+        removeColor(achievement);
     });
     renderShop();
     renderOwned();
-    message('Ny utgrävning, lycka till!', 'success');
+    message('Allt är grått igen, lycka till!', 'success');
 }
 
 /* 5. Start

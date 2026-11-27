@@ -63,6 +63,16 @@ Spelet har redan en knapp för att börja om, `restartGame()` i `js/clicker.js`.
 
 Fundera på: när ska reborn-knappen synas? Hur visar du spelaren vad hen får innan hen trycker?
 
+## Nästa nivå: färgen kommer gradvis
+
+I mallen kommer färgerna i steg: en klass läggs på `<body>` och CSS-variablerna byter värde. Med JavaScript kan du också ändra en variabel direkt:
+
+```js
+document.documentElement.style.setProperty('--gray', 0.5);
+```
+
+Låt `--gray` gå från 1 till 0 i takt med hur mycket spelaren tjänat, så blir världen lite färggladare för varje klick. Var i koden ska raden ligga för att köras hela tiden?
+
 ## Tid och övrigt
 
 Se classroom.
